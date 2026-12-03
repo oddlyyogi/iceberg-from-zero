@@ -16,6 +16,7 @@ jobs:
           CATALOG_WAREHOUSE: file:///tmp/warehouse
         volumes:
           - /tmp/warehouse:/tmp/warehouse
+          - /etc/passwd:/etc/passwd:ro
         options: --user 1001
     steps:
       - uses: actions/checkout@v7
