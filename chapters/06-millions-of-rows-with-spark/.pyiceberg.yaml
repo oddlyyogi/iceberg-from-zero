@@ -1,0 +1,4 @@
+catalog:
+  lake:
+    type: rest
+    uri: http://localhost:8181

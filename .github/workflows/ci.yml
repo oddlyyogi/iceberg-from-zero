@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      rest:
+        image: apache/iceberg-rest-fixture:1.10.1
+        ports:
+          - 8181:8181
+        env:
+          CATALOG_WAREHOUSE: file:///tmp/warehouse
+        volumes:
+          - /tmp/warehouse:/tmp/warehouse
+        options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: sudo chmod 777 /tmp/warehouse
+      - run: pip install -r requirements.txt
+      - run: >
+          curl -sSfL --create-dirs -o jars/$JAR
+          $MAVEN/iceberg-spark-runtime-4.1_2.13/1.12.0/$JAR
+        env:
+          JAR: iceberg-spark-runtime-4.1_2.13-1.12.0.jar
+          MAVEN: https://repo1.maven.org/maven2/org/apache/iceberg
+      - run: python -m pytest -v -m "not lake"

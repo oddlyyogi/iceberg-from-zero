@@ -1,0 +1,8 @@
+{
+  "requirements": [
+    {"type": "assert-default-spec-id", "default-spec-id": 1}
+  ],
+  "updates": [
+    {"action": "set-properties", "updates": {"owner": "ops-team"}}
+  ]
+}

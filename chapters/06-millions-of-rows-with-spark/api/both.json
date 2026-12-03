@@ -1,0 +1,12 @@
+{
+  "table-changes": [
+    {"identifier": {"namespace": ["bike"], "name": "stations"},
+     "requirements": [],
+     "updates": [{"action": "set-properties",
+                  "updates": {"refreshed": "2026-11-11"}}]},
+    {"identifier": {"namespace": ["bike"], "name": "daily_revenue"},
+     "requirements": [],
+     "updates": [{"action": "set-properties",
+                  "updates": {"refreshed": "2026-11-11"}}]}
+  ]
+}

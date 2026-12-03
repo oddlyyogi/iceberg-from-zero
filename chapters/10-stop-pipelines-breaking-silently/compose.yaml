@@ -1,0 +1,17 @@
+services:
+  rest:
+    image: apache/iceberg-rest-fixture:latest
+    ports:
+      - "8181:8181"
+    environment:
+      CATALOG_WAREHOUSE: file://${PWD}/warehouse
+      CATALOG_URI: jdbc:sqlite:${PWD}/warehouse/rest_catalog.db
+    volumes:
+      - ./warehouse:${PWD}/warehouse
+  trino:
+    image: trinodb/trino:484
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./warehouse:${PWD}/warehouse
+      - ./trino/catalog:/etc/trino/catalog

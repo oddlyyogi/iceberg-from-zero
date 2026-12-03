@@ -1,0 +1,10 @@
+services:
+  rest:
+    image: apache/iceberg-rest-fixture:latest
+    ports:
+      - "8181:8181"
+    environment:
+      CATALOG_WAREHOUSE: file://${PWD}/warehouse
+      CATALOG_URI: jdbc:sqlite:${PWD}/warehouse/rest_catalog.db
+    volumes:
+      - ./warehouse:${PWD}/warehouse

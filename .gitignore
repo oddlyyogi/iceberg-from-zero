@@ -1,0 +1,12 @@
+.venv/
+data/
+warehouse/
+jars/
+__pycache__/
+.pytest_cache/
+.env
+.DS_Store
+.film_snap/
+spark-warehouse/
+metastore_db/
+derby.log

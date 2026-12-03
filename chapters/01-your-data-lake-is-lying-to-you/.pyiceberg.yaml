@@ -1,0 +1,4 @@
+catalog:
+  lake:
+    type: sql
+    uri: sqlite:///warehouse/catalog.db
